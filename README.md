@@ -1,6 +1,6 @@
 # Horsham Athletic Club — A2P Verification Site
 
-Marketing site for **Horsham Athletic Club (HAC)** used for A2P 10DLC / toll-free SMS campaign verification. Deployed at `go.horshamathletic.com`.
+Marketing site for **Horsham Athletic Club (HAC)** used for A2P 10DLC / toll-free SMS campaign verification. Deployed at `go.horshamathletic.com` / `main.horshamathletic.com`.
 
 Legal entity: **Newtown Racquetball INC DBA Horsham Athletic Club**
 
@@ -17,7 +17,7 @@ Legal entity: **Newtown Racquetball INC DBA Horsham Athletic Club**
 |------|------|
 | `/` | Home |
 | `/programs` | Programs / services |
-| `/contact` | Contact + SMS consent form |
+| `/contact` | Contact + free-trial form + SMS consent |
 | `/privacy` | Privacy Policy |
 | `/terms` | Terms of Service |
 | `/sms-terms` | SMS Terms & Conditions |
@@ -40,23 +40,28 @@ npm start
 npm run lint
 ```
 
-## Contact form endpoint
+## Contact form / HighLevel webhook
 
-The contact form posts to `FORM_ENDPOINT` at the top of:
+The free-trial form on `/contact` POSTs JSON to the HighLevel inbound webhook URL from:
 
-`src/components/ContactForm.tsx`
+`NEXT_PUBLIC_HL_WEBHOOK_URL`
 
-Default value is a stub (`https://example.com/form-stub`). Replace it with your Go High Level (or other) webhook URL before production lead capture.
+Default / placeholder value: `HL_WEBHOOK_URL_PLACEHOLDER`
 
-While the stub is set, failed network posts still show the success confirmation so local review of the form UX works without a live webhook.
+**Where to paste the live webhook URL**
+
+1. Local: copy `.env.example` → `.env.local` and replace the placeholder.
+2. Production / preview: Vercel → Project `horshamathletic` → Settings → Environment Variables → set `NEXT_PUBLIC_HL_WEBHOOK_URL` to the HighLevel inbound webhook URL, then redeploy.
+
+Payload fields: `firstName`, `lastName`, `email`, `phone`, `programInterest`, `message`, `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `fbclid`, `source` (`HAC Meta Trial Ad`), plus SMS consent flags.
 
 ## Deploy to Vercel
 
 1. Push this repo to GitHub.
 2. Import the project in [Vercel](https://vercel.com/new).
 3. Framework preset: **Next.js** (auto-detected). No special build settings required.
-4. Set the production domain to `go.horshamathletic.com`.
-5. Update `FORM_ENDPOINT` in `ContactForm.tsx` (or wire an env-driven constant) to your webhook URL and redeploy.
+4. Set the production domain to `go.horshamathletic.com` / `main.horshamathletic.com`.
+5. Set `NEXT_PUBLIC_HL_WEBHOOK_URL` and redeploy.
 
 ## Business info
 

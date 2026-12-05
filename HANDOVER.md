@@ -1,30 +1,29 @@
 # Handover — HAC A2P Site
 
-## What changed
+## What changed (2026-12-05)
 
-- Replaced header/footer text brand with HAC logo image (`public/hac-logo.png`).
-- Switched header/footer (and adjacent page intros) to page cream so the logo contrasts.
-- Built full Next.js App Router site for Horsham Athletic Club A2P / 10DLC verification.
-- Six routes: `/`, `/programs`, `/contact`, `/privacy`, `/terms`, `/sms-terms`.
-- Shared header + footer (legal links on every page).
-- Compliance contact form with optional phone, two separate unchecked SMS consent checkboxes, phone-required-when-consent validation, and configurable `FORM_ENDPOINT`.
-- Legal pages rendered with verbatim carrier-mandated copy and bold no-sharing clauses.
+- Free-trial contact form now POSTs JSON to HighLevel via `NEXT_PUBLIC_HL_WEBHOOK_URL` (placeholder `HL_WEBHOOK_URL_PLACEHOLDER`).
+- Form fields: first/last name, email, phone, program interest, message; captures UTM + `fbclid`; `source: "HAC Meta Trial Ad"`.
+- Validation, loading, success (`You're in! Our team will reach out shortly to schedule your first visit.`), and error states.
+- Trial offer + fine print block above the form on `/contact`.
+- On successful submit, fires Meta Pixel `Lead` if `window.fbq` exists (no pixel is installed in this repo today).
+- Added `.env.example` documenting the webhook env var.
 
 ## Why
 
-Carrier reviewers need a live, legitimate business site with clear SMS consent collection and privacy/SMS terms before approving the messaging campaign.
+Paid Meta video ads need leads to land in HighLevel with attribution, clear trial copy, and a reliable success/error UX.
 
 ## Files touched
 
-- `src/app/*` — layout, home, programs, contact, privacy, terms, sms-terms, globals
-- `src/components/Header.tsx`, `Footer.tsx`, `ContactForm.tsx`
-- `public/hac-logo.png`, `public/hero.jpg`
+- `src/components/ContactForm.tsx`
+- `src/app/contact/page.tsx`
+- `.env.example`, `.gitignore`
 - `README.md`, `HANDOVER.md`, `CHANGELOG.md`
-- Next.js scaffold (`package.json`, configs, etc.)
 
 ## Pending
 
-- Replace `FORM_ENDPOINT` stub in `src/components/ContactForm.tsx` with the live GHL webhook.
-- Point `go.horshamathletic.com` DNS to the Vercel deployment.
+- Paste the live HighLevel inbound webhook into Vercel env `NEXT_PUBLIC_HL_WEBHOOK_URL` and redeploy.
+- Optional: install Meta Pixel (none present; no pixel ID in repo or live HTML) so Lead events actually send.
+- Point `go.horshamathletic.com` DNS to the Vercel deployment if not already.
 - Resolve `[VERIFY]` markers (class schedule, trainer roster/pricing, Parisi enrollment details, current NAC visit allowances / Camp NAC enrollment).
 - Optional: swap stock hero image for an owned HAC facility photo.
