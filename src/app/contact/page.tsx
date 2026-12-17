@@ -68,8 +68,23 @@ export default function ContactPage() {
           </aside>
 
           <div>
+            <div className="mb-8">
+              <h2 className="section-title text-2xl text-ink">
+                Complimentary 7-Day Trial Membership
+              </h2>
+              <p className="mt-3 text-base leading-relaxed text-slate/85">
+                Full gym floor access, 65+ group fitness classes, locker rooms,
+                sauna &amp; steam.
+              </p>
+              <p className="mt-3 text-xs leading-relaxed text-muted">
+                Valid for first-time guests 18+ who live locally. One trial per
+                person. Photo ID required at check-in. Not valid with other
+                offers. Some programs, personal training and Parisi Speed School
+                are not included.
+              </p>
+            </div>
             <h2 className="section-title mb-6 text-2xl text-ink">
-              Send a Message
+              Start Your Free Trial
             </h2>
             <ContactForm />
           </div>
